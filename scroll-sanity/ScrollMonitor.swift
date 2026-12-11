@@ -39,7 +39,6 @@ extension AppDelegate {
     let runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0)
     CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
     CGEvent.tapEnable(tap: eventTap, enable: true)
-    CFRunLoopRun()
   }
 
   /**
@@ -53,6 +52,6 @@ extension AppDelegate {
       event.setIntegerValueField(.scrollWheelEventDeltaAxis1, value: delta * Int64(self.linesPerScroll))
     }
 
-    return Unmanaged.passRetained(event)
+    return Unmanaged.passUnretained(event)
   }
 }
